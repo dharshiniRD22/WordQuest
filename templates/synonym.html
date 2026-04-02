@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synonym Game</title>
+</head>
+<body>
+    <div class="container">
+    <h1>SynoQuest: The Word Adventure</h1>
+    <div id="score">Score: <span id="score-value">0</span></div>
+    
+    <div id="game-container">
+        <button id="speak-btn" style="background: #03608b">🔊</button>
+        <div id="options"></div>
+        <div id="result"></div>
+        <button id="next-btn" style="background: #fe9743">Next Word</button>
+        <br>
+        <h4><a href="/" style="color: #271285ff">homepage</a></h4>
+    </div>
+    
+    <div id="completion-screen">
+        <h2>Congratulations!</h2>
+        <p style="font-weight: 600;font-family: Poppins;">You've completed all the words!</p>
+        <p style="font-weight: 600;font-family: Poppins;">Your final score: <span id="final-score">0</span></p>
+        <button id="play-again-btn" style="font-family: Poppins;font-size:19px">Play Again 🔄</button>
+    </div>
+</div>
+</body>
+<style>
+         body {
+  background: url('https://img.freepik.com/free-photo/blue-gradient-background_53876-92920.jpg?w=2000');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+}
+ .container {
+        text-align: center;
+        width: 900px;
+        background-color: rgba(224, 242, 245, 0.36);
+        border-radius: 20px;
+        margin-left: auto;
+        margin-right: auto;
+        height: 400px;
+        ;
+    }
+h1 {
+    font-size: 3em;
+    color:rgb(237, 129, 70);
+    margin-bottom: 10px;
+    font-family: Futura;
+    font-weight: 700;
+    font-size: 60px;
+    margin-top: 100px;
+}
+        #score{
+            font-size: 1.5rem;
+            font-weight: 600;
+            color:#03608b
+        }
+        
+        #game-container {
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.74);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            margin-bottom: 10px;
+        }
+        
+        #completion-screen {
+            display: none;
+            width: 90%;
+            max-width: 600px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        #completion-screen h2 {
+            color: #fe9743;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        #completion-screen p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #03608b;
+        }
+        
+        #play-again-btn {
+            background: #ee7259;
+            border-radius: 8px;
+            padding: 12px 25px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        #play-again-btn:hover {
+            background: #f34340;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        #speak-btn {
+            background: #e05454;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            font-size: 25px;
+            border: none;
+            cursor: pointer;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        #speak-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+        }
+        
+        #options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }        
+        .option-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #37938a;
+            color: white;
+            cursor: pointer;
+            font-size: 25px;
+            font-weight: 600;
+             font-family: Futura;
+            transition: all 0.3s;
+            box-shadow: 4px 4px 6px rgba(83, 2, 2, 0.623);
+        }        
+        .option-btn:hover {
+            background: #2a7a72;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }        
+        #next-btn {
+            background: #f05a58;
+            border-radius: 8px;
+            padding: 12px 25px;
+            color: white;
+            font-size: 19px;
+            font-weight: 600;
+            border: none;
+             font-family: Futura;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }     
+        #next-btn:hover {
+            background: #f4423f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }       
+        .correct {
+            color: #27ae60;
+           font-weight: 1000;
+            font-size: 30px;
+            font-family: 'Futura';
+        }
+        .wrong {
+            color: #e74c3c;
+            font-weight: 1000;
+            font-size: 30px;
+            font-family: 'Futura';
+        }
+        #score {
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #f5f6fa;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            width: 80px;
+            align-items: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 600px) {
+            #options {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            #game-container, #completion-screen {
+                padding: 20px;
+            }
+        }
+    </style>
+      <script>
+    let currentWord = {};
+    let correctAnswer = "";
+    let score = 0;
+
+    const optionsDiv = document.getElementById('options');
+    const resultDiv = document.getElementById('result');
+    const speakBtn = document.getElementById('speak-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const scoreValue = document.getElementById('score-value');
+    const gameContainer = document.getElementById('game-container');
+    const completionScreen = document.getElementById('completion-screen');
+    const finalScoreElement = document.getElementById('final-score');
+    const playAgainBtn = document.getElementById('play-again-btn');
+
+    // ✅ Fetch a random word from Flask backend
+    async function loadNewWord() {
+        try {
+            const res = await fetch('/api/synonym');
+            const data = await res.json();
+
+            console.log("Random Word:", data.word);
+            console.log("Synonyms:", data.synonyms);
+
+            currentWord = data;
+            correctAnswer = data.synonyms[0]; // first one is correct
+
+            // Shuffle synonyms
+            let options = [...data.synonyms].sort(() => Math.random() - 0.5);
+
+            optionsDiv.innerHTML = "";
+            resultDiv.innerHTML = "";
+
+            options.forEach(option => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerText = option;
+                btn.onclick = () => checkAnswer(option);
+                optionsDiv.appendChild(btn);
+            });
+
+            nextBtn.disabled = true;
+
+        } catch (err) {
+            console.error("Error fetching synonym word:", err);
+            resultDiv.innerHTML = `<p style="color:red;">⚠️ Could not load word. Check your server.</p>`;
+        }
+    }
+
+    function checkAnswer(selected) {
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => (btn.disabled = true));
+
+        if (selected === correctAnswer) {
+            resultDiv.innerHTML = `
+                <p class="correct">✅ Correct! Well done!</p>
+                <p style="color: #fe9743; font-size: 22px; font-family:'Futura'"><strong>Meaning:</strong> ${currentWord.meaning}</p>
+                <p style="color: #03608b; font-size: 22px; font-family:'Futura'"><strong>Example:</strong> "${currentWord.example}"</p>
+            `;
+            score += 10;
+        } else {
+            resultDiv.innerHTML = `
+                <p class="wrong">❌ Incorrect!</p>
+                <p style="color: darkgreen; font-size: 20px;font-weight: 700;font-family: Poppins;">The correct answer is <strong style="color: #104f3c">"${correctAnswer}"</strong></p>
+                <p style="color: rgb(237, 150, 70); font-size: 22px; font-family:'Futura'"><strong>Meaning:</strong> ${currentWord.meaning}</p>
+                <p style="color: #03608b; font-size: 22px; font-family:'Futura'"><strong>Example:</strong> "${currentWord.example}"</p>
+            `;
+        }
+
+        scoreValue.textContent = score;
+        nextBtn.disabled = false;
+    }
+
+    function speakWord() {
+        if (!currentWord.word) return;
+        const utterance = new SpeechSynthesisUtterance(currentWord.word);
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function restartGame() {
+        score = 0;
+        scoreValue.textContent = score;
+        resultDiv.innerHTML = "";
+        loadNewWord();
+        gameContainer.style.display = 'block';
+        completionScreen.style.display = 'none';
+    }
+
+    speakBtn.addEventListener('click', speakWord);
+    nextBtn.addEventListener('click', loadNewWord);
+    playAgainBtn.addEventListener('click', restartGame);
+
+    // 🟢 Start game
+    window.addEventListener('DOMContentLoaded', loadNewWord);
+</script>
+</html>
